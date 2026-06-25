@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "prod": "foster-kitten-tracker",
+    "dev": "foster-kitten-dev-01"
+  },
+  "targets": {},
+  "etags": {}
+}

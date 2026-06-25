@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "default",
+  "tailwind": {
+    "config": "tailwind.config.js",
+    "css": "src/index.css",
+    "cssVariables": true,
+    "baseColor": "custom",
+    "prefix": ""
+  },
+  "rsc": false,
+  "tsx": true,
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "theme": "default",
+  "darkMode": "class",
+  "shadcn": {
+    "ui": {
+      "components": [
+        "alert-dialog",
+        "accordion",
+        "button",
+        "checkbox",
+        "collapsible",
+        "command",
+        "context-menu",
+        "dialog",
+        "dropdown-menu",
+        "hover-card",
+        "input",
+        "label",
+        "menubar",
+        "navigation-menu",
+        "popover",
+        "progress",
+        "radio-group",
+        "scroll-area",
+        "select",
+        "separator",
+        "sheet",
+        "switch",
+        "tabs",
+        "toast",
+        "toggle"
+      ]
+    }
+  },
+  "iconLibrary": "lucide"
+}

@@ -1,0 +1,140 @@
+{
+	"indexes": [
+	  {
+		"collectionGroup": "alerts",
+		"queryScope": "COLLECTION",
+		"fields": [
+		  {
+			"fieldPath": "read",
+			"order": "ASCENDING"
+		  },
+		  {
+			"fieldPath": "createdAt",
+			"order": "DESCENDING"
+		  }
+		]
+	  },
+	  {
+		"collectionGroup": "entries",
+		"queryScope": "COLLECTION",
+		"fields": [
+		  {
+			"fieldPath": "date",
+			"order": "DESCENDING"
+		  },
+		  {
+			"fieldPath": "time",
+			"order": "DESCENDING"
+		  }
+		]
+	  },
+	  {
+		"collectionGroup": "entries",
+		"queryScope": "COLLECTION",
+		"fields": [
+		  {
+			"fieldPath": "type",
+			"order": "ASCENDING"
+		  },
+		  {
+			"fieldPath": "date",
+			"order": "ASCENDING"
+		  }
+		]
+	  },
+	  {
+		"collectionGroup": "entries",
+		"queryScope": "COLLECTION",
+		"fields": [
+		  {
+			"fieldPath": "type",
+			"order": "ASCENDING"
+		  },
+		  {
+			"fieldPath": "date",
+			"order": "DESCENDING"
+		  }
+		]
+	  },
+	  {
+		"collectionGroup": "entries",
+		"queryScope": "COLLECTION",
+		"fields": [
+		  {
+			"fieldPath": "type",
+			"order": "ASCENDING"
+		  },
+		  {
+			"fieldPath": "wellnessType",
+			"order": "ASCENDING"
+		  },
+		  {
+			"fieldPath": "date",
+			"order": "DESCENDING"
+		  }
+		]
+	  },
+	  {
+		"collectionGroup": "library",
+		"queryScope": "COLLECTION",
+		"fields": [
+		  {
+			"fieldPath": "status",
+			"order": "ASCENDING"
+		  },
+		  {
+			"fieldPath": "lastUpdated",
+			"order": "DESCENDING"
+		  }
+		]
+	  },
+	  {
+		"collectionGroup": "library",
+		"queryScope": "COLLECTION",
+		"fields": [
+		  {
+			"fieldPath": "status",
+			"order": "ASCENDING"
+		  },
+		  {
+			"fieldPath": "metadata.priority",
+			"order": "DESCENDING"
+		  }
+		]
+	  },
+	  {
+		"collectionGroup": "progress",
+		"queryScope": "COLLECTION",
+		"fields": [
+		  {
+			"fieldPath": "date",
+			"order": "DESCENDING"
+		  },
+		  {
+			"fieldPath": "time",
+			"order": "DESCENDING"
+		  }
+		]
+	  },
+	  {
+		"collectionGroup": "progress",
+		"queryScope": "COLLECTION",
+		"fields": [
+		  {
+			"fieldPath": "type",
+			"order": "ASCENDING"
+		  },
+		  {
+			"fieldPath": "date",
+			"order": "DESCENDING"
+		  },
+		  {
+			"fieldPath": "time",
+			"order": "DESCENDING"
+		  }
+		]
+	  }
+	],
+	"fieldOverrides": []
+  }
+  

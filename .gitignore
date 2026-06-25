@@ -1,0 +1,6 @@
+**/node_modules/
+**/.old.node_modules/
+**/dist/
+**/build/
+**/.env*
+*.log

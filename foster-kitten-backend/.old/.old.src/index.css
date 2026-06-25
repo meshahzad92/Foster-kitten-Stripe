@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom variables and utilities */
+@layer base {
+  :root {
+    --header-height: calc(3.5rem + env(safe-area-inset-top, 1rem));
+    --background: 0 0% 100%;
+    --foreground: 140 15% 28%;
+    --card: 0 0% 100%;
+    --card-foreground: 140 15% 28%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 140 15% 28%;
+    
+    /* Garden palette - green as primary */
+    --primary: 140 20% 52%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Light sage for secondary */
+    --secondary: 100 20% 96%;
+    --secondary-foreground: 140 25% 32%;
+    
+    /* Muted earthy tones */
+    --muted: 100 5% 95%;
+    --muted-foreground: 140 5% 45%;
+    
+    /* Soft lilac accent */
+    --accent: 275 20% 93%;
+    --accent-foreground: 275 30% 37%;
+    
+    /* Warm red for destructive */
+    --destructive: 0 65% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Border and input with sage hue */
+    --border: 100 15% 90%;
+    --input: 100 15% 90%;
+    --ring: 140 40% 50%;
+    
+    /* Chart colors */
+    --chart-1: 140 50% 60%;  /* Green */
+    --chart-2: 180 50% 55%;  /* Teal */
+    --chart-3: 210 45% 60%;  /* Blue */
+    --chart-4: 43 74% 66%;   /* Yellow */
+    --chart-5: 275 40% 67%;  /* Purple */
+    
+    --radius: 0.5rem;
+  }
+  
+  /* Force scrollbar to always be visible to prevent layout shifts */
+  html {
+    overflow-y: scroll;
+  }
+  .dark {
+    --background: 140 15% 10%;
+    --foreground: 100 10% 95%;
+    --card: 140 15% 12%;
+    --card-foreground: 100 10% 95%;
+    --popover: 140 15% 12%;
+    --popover-foreground: 100 10% 95%;
+    
+    /* Dark garden theme - softer green as primary */
+    --primary: 140 30% 50%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Dark sage for secondary */
+    --secondary: 140 10% 20%;
+    --secondary-foreground: 100 15% 85%;
+    
+    /* Muted earthy dark tones */
+    --muted: 140 10% 20%;
+    --muted-foreground: 100 10% 70%;
+    
+    /* Dark lilac accent */
+    --accent: 275 15% 25%;
+    --accent-foreground: 275 30% 90%;
+    
+    /* Warm red for destructive */
+    --destructive: 0 60% 40%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Border and input with dark sage hue */
+    --border: 140 15% 25%;
+    --input: 140 15% 25%;
+    --ring: 140 30% 50%;
+    
+    /* Dark mode chart colors - more saturated */
+    --chart-1: 140 60% 45%;  /* Green */
+    --chart-2: 180 60% 40%;  /* Teal */
+    --chart-3: 210 55% 45%;  /* Blue */
+    --chart-4: 43 70% 50%;   /* Yellow */
+    --chart-5: 275 50% 55%;  /* Purple */
+  }
+}
+
+@layer utilities {
+  .mt-header {
+    margin-top: var(--header-height);
+  }
+  
+  /* Optional - padding top variant */
+  .pt-header {
+    padding-top: var(--header-height);
+  }
+}
+
+/* Compact styling for collapsed sections */
+.compact-section {
+  min-height: 0 !important;
+  transition: min-height 0.3s ease-in-out;
+}
+
+/* Optimize the header padding in collapsed state */
+.compact-section .px-4.pb-4.-mt-2 {
+  padding-top: 0;
+  padding-bottom: 8px;
+}
+
+/* Prevent content jumping during page transitions */
+.prevent-scroll-jump {
+  overflow-y: scroll !important;
+  scrollbar-width: thin;
+  /* This ensures the width of the content doesn't jump when scrollbar appears/disappears */
+  padding-right: calc(100vw - 100%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

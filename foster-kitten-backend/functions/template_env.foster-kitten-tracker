@@ -1,0 +1,7 @@
+#think there should be a seperate env (and repo) for firebase functions and backend
+
+STRIPE_SECRET_KEY_TEST=
+STRIPE_SIGNATURE_TEST=
+
+STRIPE_SECRET_KEY_LIVE=
+STRIPE_SIGNATURE_LIVE=

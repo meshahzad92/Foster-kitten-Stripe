@@ -1,0 +1,505 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Utility class to hide scrollbars */
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari and Opera */
+  }
+}
+
+/* Custom variables and utilities */
+@layer base {
+  :root {
+    /* ====================================
+       LAYOUT & SPACING VARIABLES
+       ==================================== */
+    --header-height: calc(3.5rem + env(safe-area-inset-top, 1rem));
+    --top-header-z-index: 50;
+    --base-header-height: calc(4.5rem + env(safe-area-inset-bottom, 0.5rem));
+    --mobile-tab-height: 4rem;
+    --radius: 0.5rem;
+
+    /* ====================================
+       MEDICAL DATA VISUALIZATION COLORS
+       ==================================== */
+    
+    /* Stool Analysis Colors - Medical data visualization */
+    --color-stool-brown: oklch(40% 0.10 50);
+    --color-stool-mucous: oklch(85% 0.001 0);
+    --color-stool-bloody: oklch(65% 0.15 25);
+    --color-stool-black: oklch(35% 0.02 180);
+    --color-stool-orange: oklch(65% 0.14 75);
+    --color-stool-yellow: oklch(85% 0.18 85);
+    --color-stool-green: oklch(45% 0.10 140);
+    --color-stool-gray: oklch(60% 0.02 0);
+    --color-stool-white: oklch(100% 0 0);
+
+    /* ====================================
+       CHART & ANALYTICS COLORS
+       ==================================== */
+    
+    /* Chart colors for data visualization */
+    --color-chart-weight-gain: #10b981;      /* success green */
+    --color-chart-weight-same: #f59e0b;      /* warning amber */
+    --color-chart-weight-loss: #dc2626;      /* error red */
+    --color-chart-stool-healthy: #10b981;    /* success green */
+    --color-chart-stool-multiple: oklch(85% 0.08 85);
+    --color-chart-uri-severity-1: oklch(70% 0.12 142);
+    --color-chart-uri-severity-2: oklch(75% 0.15 90);
+    --color-chart-uri-severity-3: oklch(65% 0.14 75);
+    --color-chart-uri-severity-4: oklch(70% 0.12 10);
+    --color-chart-uri-multiple: oklch(65% 0.08 180);
+
+    /* ====================================
+       SEMANTIC STATUS COLORS
+       ==================================== */
+    
+    /* Patient Status System */
+    --color-patient-active: #f3e8ff;         /* purple-100 */
+    --color-patient-active-text: #7e22ce;    /* purple-800 */
+    --color-patient-completed: #dbeafe;      /* blue-100 */
+    --color-patient-completed-text: #1d4ed8; /* blue-700 */
+    --color-patient-archived: #f3f4f6;       /* gray-100 */
+    --color-patient-archived-text: #1f2937;  /* gray-800 */
+    
+    /* Growth Status Indicators */
+    --color-growth-increase: #dcfce7;        /* green-100 */
+    --color-growth-increase-text: #15803d;   /* green-700 */
+    --color-growth-increase-border: #86efac; /* green-300 */
+    --color-growth-same: #fef3c7;            /* amber-100 */
+    --color-growth-same-text: #b45309;       /* amber-700 */
+    --color-growth-same-border: #fcd34d;     /* amber-300 */
+    --color-growth-decrease: #fed7aa;        /* orange-100 */
+    --color-growth-decrease-text: #c2410c;   /* orange-700 */
+    --color-growth-decrease-border: #fdba74; /* orange-300 */
+    
+    /* Stool Health Indicators */
+    --color-stool-healthy: #dcfce7;          /* green-100 */
+    --color-stool-healthy-text: #15803d;     /* green-700 */
+    --color-stool-healthy-border: #86efac;   /* green-300 */
+    --color-stool-unhealthy: #fed7aa;        /* orange-100 */
+    --color-stool-unhealthy-text: #c2410c;   /* orange-700 */
+    --color-stool-unhealthy-border: #fdba74; /* orange-300 */
+    
+    /* Quality Indicators */
+    --color-quality-excellent: #10b981;      /* success green */
+    --color-quality-good: #10b981;           /* success green */
+    --color-quality-fair: #f59e0b;           /* warning amber */
+    --color-quality-poor: #dc2626;           /* error red */
+
+    /* ====================================
+       SECTION THEMING SYSTEM
+       ==================================== */
+    
+    /* Section colors for patient record components */
+    --section-diagnosis-border: oklch(85% 0.08 275);
+    --section-diagnosis-bg: oklch(97% 0.02 275);
+    --section-diagnosis-highlight: oklch(65% 0.15 275);
+    --section-diagnosis-text: oklch(40% 0.12 275);
+    --section-info-border: oklch(85% 0.08 210);
+    --section-info-bg: oklch(97% 0.02 210);
+    --section-info-highlight: oklch(65% 0.15 210);
+    --section-info-text: oklch(40% 0.12 210);
+    --section-status-border: oklch(85% 0.08 275);
+    --section-status-bg: oklch(97% 0.02 275);
+    --section-status-highlight: oklch(65% 0.15 275);
+    --section-status-text: oklch(40% 0.12 275);
+    --section-vitals-border: oklch(85% 0.1 80);
+    --section-vitals-bg: oklch(97% 0.02 80);
+    --section-vitals-highlight: oklch(65% 0.17 80);
+    --section-vitals-text: oklch(40% 0.12 80);
+    --section-photo-border: oklch(85% 0.1 295);
+    --section-photo-bg: oklch(97% 0.02 295);
+    --section-photo-highlight: oklch(65% 0.15 295);
+    --section-photo-text: oklch(40% 0.12 295);
+
+    /* ====================================
+       PROGRESS FORM COLORS
+       ==================================== */
+    
+    /* Form border and ring colors for progress entry */
+    --progress-form-border-weight: #d1d5db;   /* gray-300 */
+    --progress-form-border-stool: #d1d5db;    /* gray-300 */
+    --progress-form-border-uri: #d1d5db;      /* gray-300 */
+    --progress-form-ring-weight: oklch(65% 0.10 140);
+    --progress-form-ring-stool: oklch(65% 0.12 195);
+    --progress-form-ring-uri: #10b981;        /* success green */
+
+    /* ====================================
+       PATIENT SELECTOR SYSTEM
+       ==================================== */
+    
+    /* Patient selector colors (may be migrated to Material UI later) */
+    --color-patient-selector-bg: #7e22ce;           /* purple-800 */
+    --color-patient-selector-hover: #6b21a8;        /* purple-900 */
+    --color-patient-selector-text: white;
+    --color-patient-selector-border: #7e22ce;       /* purple-800 */
+    --color-patient-selector-icon: white;
+    --color-patient-selector-dropdown-bg: white;
+    --color-patient-selector-item-hover: #f3e8ff;   /* purple-50 */
+    --color-patient-selector-item-border: #e5e7eb;  /* gray-200 */
+    --color-patient-selector-dropdown-text: #374151; /* gray-700 */
+
+    /* ====================================
+       GRADIENTS FOR SECTIONS
+       ==================================== */
+    
+    /* Section gradients */
+    --gradient-status: linear-gradient(to right, oklch(98% 0.2 350), oklch(98% 0.1 150));
+    --gradient-vitals: linear-gradient(to right, oklch(98% 0.2 350), oklch(98% 0.1 150));
+    --gradient-info: linear-gradient(to right, oklch(98% 0.2 350), oklch(98% 0.1 150));
+    --gradient-treatment: linear-gradient(to right, oklch(96% 0.03 350), oklch(85% 0.12 296));
+    --gradient-diagnosis: linear-gradient(to right, oklch(98% 0.2 350), oklch(98% 0.1 150));
+    --gradient-photo: linear-gradient(to right, oklch(98% 0.2 350), oklch(98% 0.1 150));
+
+    /* ====================================
+       LEGACY/COMPATIBILITY COLORS
+       ==================================== */
+    
+    /* Keep for backward compatibility with existing components */
+    --color-orange-500: #f97316;
+    --color-slider-track: #e9d5ff;           /* purple-200 */
+    --color-slider-thumb: #7e22ce;           /* purple-800 */
+  }
+  
+  /* Force scrollbar to always be visible to prevent layout shifts */
+  html {
+    overflow-y: scroll;
+    scroll-behavior: smooth;
+  }
+  
+  .dark {
+    /* Dark mode section colors */
+    --section-diagnosis-border: oklch(50% 0.15 275);
+    --section-diagnosis-bg: oklch(30% 0.08 275);
+    --section-diagnosis-highlight: oklch(55% 0.18 275);
+    --section-diagnosis-text: oklch(85% 0.05 275);
+    --section-info-border: oklch(50% 0.15 210);
+    --section-info-bg: oklch(30% 0.08 210);
+    --section-info-highlight: oklch(55% 0.18 210);
+    --section-info-text: oklch(85% 0.05 210);
+    --section-status-border: oklch(50% 0.15 275);
+    --section-status-bg: oklch(30% 0.08 275);
+    --section-status-highlight: oklch(55% 0.18 275);
+    --section-status-text: oklch(85% 0.05 275);
+    --section-vitals-border: oklch(50% 0.15 80);
+    --section-vitals-bg: oklch(30% 0.08 80);
+    --section-vitals-highlight: oklch(55% 0.18 80);
+    --section-vitals-text: oklch(85% 0.05 80);
+    --section-photo-border: oklch(50% 0.15 295);
+    --section-photo-bg: oklch(30% 0.08 295);
+    --section-photo-highlight: oklch(55% 0.18 295);
+    --section-photo-text: oklch(85% 0.05 295);
+    
+    /* Patient selector dark mode */
+    --color-patient-selector-bg-dark: rgba(217, 70, 239, 0.2);
+    --color-patient-selector-hover-dark: rgba(217, 70, 239, 0.3);
+    --color-patient-selector-text-dark: #e5e7eb;
+    --color-patient-selector-border-dark: rgba(217, 70, 239, 0.3);
+    --color-patient-selector-dropdown-bg-dark: #111827;
+    --color-patient-selector-item-hover-dark: rgba(217, 70, 239, 0.2);
+    --color-patient-selector-item-border-dark: rgba(217, 70, 239, 0.3);
+    --color-patient-selector-dropdown-text-dark: #d1d5db;
+    
+    /* Patient status dark mode */
+    --color-patient-active-dark: #581c87;
+    --color-patient-active-text-dark: #f3e8ff;
+    --color-patient-completed-dark: #1e3a8a;
+    --color-patient-completed-text-dark: #dbeafe;
+    --color-patient-archived-dark: #374151;
+    --color-patient-archived-text-dark: #f3f4f6;
+    
+    /* Section gradients - dark mode */
+    --gradient-status: linear-gradient(to right, oklch(50% 0.15 296 / 0.3), oklch(58% 0.18 280 / 0.3));
+    --gradient-vitals: linear-gradient(to right, oklch(55% 0.16 60 / 0.3), oklch(65% 0.17 80 / 0.3), oklch(75% 0.15 85 / 0.3));
+    --gradient-info: linear-gradient(to right, oklch(58% 0.18 230 / 0.3), oklch(65% 0.17 230 / 0.3));
+    --gradient-treatment: linear-gradient(to right, oklch(58% 0.18 280 / 0.3), oklch(68% 0.16 280 / 0.3));
+    --gradient-diagnosis: linear-gradient(to right, oklch(70% 0.15 350 / 0.3), oklch(65% 0.2 296 / 0.3));
+    --gradient-photo: linear-gradient(to right, oklch(50% 0.15 295 / 0.3), oklch(58% 0.18 295 / 0.3));
+  }
+}
+
+@layer utilities {
+  .mt-header {
+    margin-top: var(--header-height);
+  }
+  
+  .pt-header {
+    padding-top: var(--header-height);
+  }
+  
+  .pb-header {
+    padding-bottom: var(--base-header-height);
+  }
+
+  /* Hide scrollbar but maintain functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari and Opera */
+  }
+
+  /* Tab content animations */
+  .tab-content-enter {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .tab-content-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 200ms, transform 200ms;
+  }
+
+  .tab-content-exit {
+    opacity: 1;
+  }
+
+  .tab-content-exit-active {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 200ms, transform 200ms;
+  }
+
+  /* Tutorial animations */
+  .tutorial-fade-in {
+    animation: tutorialFadeIn 0.3s ease-out forwards;
+  }
+
+  .tutorial-fade-out {
+    animation: tutorialFadeOut 0.3s ease-in forwards;
+  }
+
+  .tutorial-slide-in {
+    animation: tutorialSlideIn 0.3s ease-out forwards;
+  }
+
+  .tutorial-slide-out {
+    animation: tutorialSlideOut 0.3s ease-in forwards;
+  }
+
+  /* Staggered animation for list items */
+  .tutorial-stagger {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  /* Icon animation for tutorial content */
+  .tutorial-icon-pop {
+    animation: tutorialIconPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  /* Tutorial highlight effect */
+  .tutorial-highlight {
+    animation: tutorialHighlight 2s ease-in-out infinite;
+  }
+
+  /* Animations for icons within tutorial content */
+  .tutorial-icon-inline {
+    display: inline-flex;
+    vertical-align: middle;
+    transform-origin: center;
+  }
+
+  .tutorial-icon-inline svg {
+    animation: tutorialIconWiggle 3s ease-in-out infinite;
+    transform-origin: center;
+  }
+}
+
+/* Compact styling for collapsed sections */
+.compact-section {
+  min-height: 0 !important;
+  transition: min-height 0.3s ease-in-out;
+}
+
+/* Optimize the header padding in collapsed state */
+.compact-section .px-4.pb-4.-mt-2 {
+  padding-top: 0;
+  padding-bottom: 8px;
+}
+
+/* Prevent content jumping during page transitions */
+.prevent-scroll-jump {
+  overflow-y: scroll !important;
+  scrollbar-width: thin;
+  /* This ensures the width of the content doesn't jump when scrollbar appears/disappears */
+  padding-right: calc(100vw - 100%);
+}
+
+/* Custom slider styles */
+.pink-slider::-webkit-slider-thumb {
+  background-color: var(--color-slider-thumb) !important;
+}
+
+.pink-slider::-moz-range-thumb {
+  background-color: var(--color-slider-thumb) !important;
+}
+
+.pink-slider::-webkit-slider-runnable-track {
+  background-color: var(--color-slider-track) !important;
+  height: 6px !important;
+}
+
+.pink-slider::-moz-range-track {
+  background-color: var(--color-slider-track) !important;
+  height: 6px !important;
+}
+
+/* Custom styles for shadcn slider component */
+.slider-pink [role="slider"] {
+  background-color: var(--color-slider-thumb) !important;
+  border: 2px solid white;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+}
+
+.slider-pink [data-orientation="horizontal"] {
+  height: 6px;
+}
+
+.slider-pink [data-orientation="horizontal"] > span {
+  height: 6px;
+  background-color: var(--color-slider-track);
+}
+
+.slider-pink [data-orientation="horizontal"] > span > span {
+  background-color: var(--color-slider-thumb);
+}
+
+/* Patient Records Tab Navigation */
+.patient-record-tabs {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.patient-record-tab-content {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Tutorial animation keyframes */
+@keyframes tutorialFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tutorialFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes tutorialSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tutorialSlideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes tutorialIconPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tutorialHighlight {
+  0% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: #f3e8ff; /* purple-100 */
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes tutorialIconWiggle {
+  0%, 75%, 100% {
+    transform: rotate(0deg);
+  }
+  80% {
+    transform: rotate(10deg);
+  }
+  85% {
+    transform: rotate(-10deg);
+  }
+  90% {
+    transform: rotate(5deg);
+  }
+  95% {
+    transform: rotate(-5deg);
+  }
+}
+
+@layer components {
+  /* Make Lucide icons properly inherit colors */
+  svg[data-lucide] {
+    color: inherit;
+    stroke: currentColor;
+  }
+  
+  /* Override for patient selector icons - more specific selectors */
+  .patient-selector-icon > svg {
+    color: var(--color-patient-selector-icon) !important;
+    stroke: var(--color-patient-selector-icon) !important;
+  }
+  
+  /* Interface design specific components */
+  .interface-header {
+    background-color: white;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  }
+  
+  .interface-patient-card {
+    background-color: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+  
+  .interface-content-card {
+    background-color: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+}
